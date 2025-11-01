@@ -25,21 +25,18 @@
 - **Continuity Monitoring**: Drogue and main parachute charge status
 - **Battery Monitoring**: Real-time voltage and current measurements
 - **Environmental Data**: Barometric pressure, temperature, altitude
-- Drag-and-drop graph customisation
 - Persistent graph layout preferences
 
 ### 🚀 **Flight State Management**
-- IBIS FSM (Finite State Machine) status tracking
-- Visual state progression
+- IBIS FSM status tracking
 - Real-time state updates with progress indicators
 
 ### 📝 **Multi-Channel Logging System**
 - **6 Independent Log Panels**:
-  - Ground Station logs
+  - Rocket Status logs (Including Barometer, Voltage & Current)
   - LoRa Radio (915 & 433 MHz combined)
   - Peripheral 1-4 (placeholders until peripherals are added)
-- Real-time log streaming via Server-Sent Events (SSE)
-- Local storage persistence (up to 5000 entries per channel)
+- Real-time log streaming
 - Export logs to text files
 
 ### 💾 **Data Management**
@@ -106,37 +103,17 @@
 ## Use Cases
 
 ### Launch Operations
-- Pre-launch system checks and continuity verification
 - Real-time flight monitoring with multi-parameter visualisation
 - GPS tracking on satellite imagery
 - Backup communication monitoring
 
 ### Post-Flight Analysis
 - Historical log review and playback
-- Telemetry data export for external analysis
 - Flight profile visualisation
 
 ### Field Deployment
-- Offline-capable PWA for remote locations
+- Offline-capable for remote locations
 - Battery status monitoring for extended operations
-
-## Quick Start
-
-```bash
-# 1. Install dependencies
-pip install flask pyserial pyzmq requests
-
-# 2. Fetch vendor assets (Bootstrap, Chart.js, Leaflet)
-python tools/fetch_vendors.py
-
-# 3. Start the web application
-python src/app.py
-
-# 4. Open browser to http://127.0.0.1:5000
-
-# Optional: Start communication stack (if hardware connected)
-python tools/run_all.py
-```
 
 ## Project Structure
 
@@ -167,17 +144,3 @@ TimoneGUI/
 ## Hardware Compatibility
 
 - **Primary**: Raspberry Pi 5 (tested platform)
-
-## License
-
-This project is part of the Timone rocket ground station system. See LICENSE for details.
-
-## Getting Help
-
-- **User Manual**: Comprehensive installation and usage guide
-- **Developer Guide**: Architecture and development documentation
-- **Further Work**: Known issues and planned features
-
----
-
-**Status**: Active Development | **Version**: 1.0 | **Platform**: Linux/Raspberry Pi
