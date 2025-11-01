@@ -15,7 +15,6 @@
 - Configurable radio parameters (bandwidth, coding rate, spreading factor)
 
 ### 🗺️ **GPS Tracking & Mapping**
-- Interactive Leaflet-based satellite map overlay
 - Real-time rocket position tracking with animated markers
 - Ground station GPS configuration
 - Distance and bearing calculations (ground→rocket vector)
