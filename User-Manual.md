@@ -33,7 +33,7 @@ pip install -r requirements.txt
 TimoneGUI uses local copies of Bootstrap, Chart.js, and Leaflet for offline operation:
 
 ```bash
-python tools/fetch_vendors.py
+python3 tools/fetch_vendors.py
 ```
 
 This downloads and configures:
@@ -91,7 +91,7 @@ For testing or simulation without hardware:
 
 ```bash
 cd ~/timone-ground-station/TimoneGUI
-python src/app.py
+python3 src/app.py
 ```
 
 Open your browser to: **http://127.0.0.1:5000**
@@ -104,10 +104,10 @@ This starts the complete communication stack:
 cd ~/timone-ground-station/TimoneGUI
 
 # Terminal 1: Start communication stack
-python tools/run_all.py
+python3 tools/run_all.py
 
 # Terminal 2: Start web application (or use launcher script)
-python src/app.py
+python3 src/app.py
 ```
 
 ### Automated Launcher (Raspberry Pi)
@@ -137,18 +137,16 @@ For development and testing without an ESP32:
 
 ```bash
 # Terminal 1: Start simulator
-python tools/simulate_embedded.py \
-  --flight-log "src/data/test_data/goanna_flight_log.txt" \
-  --rate-hz 5 \
-  --wait 2
+python3 ~/git/timone-ground-station/TimoneGUI/tools/simulate_embedded.py \
+  --flight-log ~/git/timone-ground-station/TimoneGUI/src/data/test_data/goanna_flight_log_remapped.txt \
+  --rate-hz 5
 
-# Terminal 2: Start communication stack (auto-detects simulator)
-python tools/run_all.py
-
-# Terminal 3: Start web app
-python src/app.py
+# Terminal 2: Start web app
+python3 src/app.py
 ```
 
+# Terminal 3: Start communication stack (auto-detects simulator)
+python3 tools/run_all.py
 ---
 
 ## Using the Interface
