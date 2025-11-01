@@ -4,13 +4,13 @@
 
 ## Overview
 
-**TimoneGUI** is a comprehensive web-based ground station control system designed for real-time rocket telemetry monitoring, tracking, and data visualization. Built with Flask and modern web technologies, it provides mission-critical functionality for launch operations, flight monitoring, and post-flight analysis.
+**TimoneGUI** is a comprehensive web-based ground station control system designed for real-time rocket telemetry monitoring, tracking, and data visualisation. Built with Flask and modern web technologies, it provides mission-critical functionality for launch operations, flight monitoring, and post-flight analysis.
 
 ## Key Features
 
 ### 📡 **Dual Radio Communication**
 - **LoRa 915 MHz** - Long-range primary telemetry link with SNR monitoring
-- **433 MHz Radio** - Backup communication channel with redundant data paths
+- **LoRa 433 MHz** - Backup communication channel
 - Real-time RSSI and signal quality indicators
 - Configurable radio parameters (bandwidth, coding rate, spreading factor)
 
@@ -18,41 +18,34 @@
 - Real-time rocket position tracking with animated markers
 - Ground station GPS configuration
 - Distance and bearing calculations (ground→rocket vector)
-- Support for custom satellite map uploads with geofencing (Australia/USA)
+- Support for custom satellite map uploads with geo-fencing (Australia/USA)
 
-### 📊 **Live Telemetry Visualization**
+### 📊 **Live Telemetry Visualisation**
 - **Flight Data Graphs**: Velocity, acceleration, altitude tracking
 - **Continuity Monitoring**: Drogue and main parachute charge status
 - **Battery Monitoring**: Real-time voltage and current measurements
 - **Environmental Data**: Barometric pressure, temperature, altitude
-- Drag-and-drop graph customization
+- Drag-and-drop graph customisation
 - Persistent graph layout preferences
 
 ### 🚀 **Flight State Management**
 - IBIS FSM (Finite State Machine) status tracking
-- Visual state progression: INIT → READY → ARMED → LAUNCHED → LANDED
+- Visual state progression
 - Real-time state updates with progress indicators
 
 ### 📝 **Multi-Channel Logging System**
 - **6 Independent Log Panels**:
   - Ground Station logs
   - LoRa Radio (915 & 433 MHz combined)
-  - Peripheral 1-4 (sensors, barometer, current monitoring)
+  - Peripheral 1-4 (placeholders until peripherals are added)
 - Real-time log streaming via Server-Sent Events (SSE)
 - Local storage persistence (up to 5000 entries per channel)
 - Export logs to text files
 
 ### 💾 **Data Management**
 - Historical flight log browser with file explorer
-- Telemetry data export capabilities
 - Persistent radio settings storage
 - Map configuration and management
-
-### 📱 **Progressive Web App (PWA)**
-- Offline-first architecture with service worker
-- Installable on desktop and mobile devices
-- Optimized for field use with limited connectivity
-- Responsive design for various screen sizes
 
 ## Technology Stack
 
@@ -63,8 +56,7 @@
 
 ### Frontend
 - **Bootstrap 5.3** - Responsive UI framework
-- **Chart.js 4** - Real-time data visualization
-- **Leaflet 1.7** - Interactive mapping
+- **Chart.js 4** - Real-time data visualisation
 - **Bootstrap Icons** - Comprehensive icon library
 
 ### Communication Architecture
@@ -93,7 +85,7 @@
 │           GUI Listener Scripts                       │
 │  • gui_lora_915.py    (LoRa telemetry)              │
 │  • gui_radio_433.py   (433 MHz radio)               │
-│  • gui_peripherals.py (sensors/baro/current)        │
+│  • gui_peripherals.py (Aim Board Peripherals)        │
 │  • gui_status.py      (system status)               │
 └──────────────────┬──────────────────────────────────┘
                    │ ZMQ SUB
@@ -107,12 +99,7 @@
 └──────────────────┬──────────────────────────────────┘
                    │ Serial
 ┌──────────────────▼──────────────────────────────────┐
-│           Embedded Device (ESP32)                    │
-│  • LoRa 915 MHz radio module                        │
-│  • 433 MHz radio module                             │
-│  • Barometer sensor                                 │
-│  • Current/voltage sensor                           │
-│  • Onboard FSM controller                           │
+│           Embedded Device (ESP32)                   │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -120,18 +107,17 @@
 
 ### Launch Operations
 - Pre-launch system checks and continuity verification
-- Real-time flight monitoring with multi-parameter visualization
+- Real-time flight monitoring with multi-parameter visualisation
 - GPS tracking on satellite imagery
 - Backup communication monitoring
 
 ### Post-Flight Analysis
 - Historical log review and playback
 - Telemetry data export for external analysis
-- Flight profile visualization
+- Flight profile visualisation
 
 ### Field Deployment
 - Offline-capable PWA for remote locations
-- Mobile-friendly interface for tablet/phone operation
 - Battery status monitoring for extended operations
 
 ## Quick Start
@@ -176,17 +162,11 @@ TimoneGUI/
 ## Browser Support
 
 - Chrome/Edge 90+ (recommended)
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (iOS Safari, Chrome Mobile)
+- Firefox 88+S
 
 ## Hardware Compatibility
 
 - **Primary**: Raspberry Pi 5 (tested platform)
-- **Embedded Device**: ESP32-based flight computer
-- **Radio Modules**: 
-  - LoRa 915 MHz (SX127x chipset)
-  - 433 MHz transceiver
 
 ## License
 
