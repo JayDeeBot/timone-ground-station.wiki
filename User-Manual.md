@@ -115,9 +115,6 @@ python src/app.py
 For field deployment with automatic browser launch:
 
 ```bash
-# Make launcher executable
-chmod +x tools/launcher.sh
-
 # Run launcher
 ./tools/launcher.sh
 ```
@@ -131,11 +128,7 @@ This script:
 **Auto-start on boot:**
 
 ```bash
-# Edit autostart file
-nano ~/.config/lxsession/LXDE-pi/autostart
-
-# Add this line:
-@/home/pi/timone-ground-station/TimoneGUI/tools/launcher.sh
+# Add in workflow
 ```
 
 ### Simulation Mode (No Hardware)
@@ -173,8 +166,6 @@ The interface has 6 main tabs:
 
 ### Status Tab
 
-![Status Tab Features](https://via.placeholder.com/800x400?text=Status+Tab)
-
 **Radio Status Panel:**
 - Green indicators = connected and healthy
 - Red indicators = disconnected or unhealthy
@@ -182,16 +173,18 @@ The interface has 6 main tabs:
 
 **IBIS FSM Status:**
 - Visual progress bar showing current state
-- 
+- Rocket Voltage and Current
+- Raw state - the encoded state value sent from IBIS
 
 **Charge Continuity:**
 - Real-time charts for drogue and main charge continuity
 - 0 = not detonated, 1 = detonated
 - Step charts for clear visual indication
 
-**Battery Panel:**
-- Live voltage and current readings
-- Updates continuously during flight
+**Battery Panel (Ground Station)[in development]:**
+- Charging status
+- Live voltage reading
+- Battery percentage
 
 **Flight Data Graphs:**
 - **Fixed graphs** (always visible):
@@ -246,26 +239,9 @@ Values update automatically as data streams in.
 
 ---
 
-## Telemetry Monitoring
-
-### Understanding the Data Flow
-
-```
-Rocket → LoRa/433 → ESP32 → Communicator → GUI Listeners → Flask → Browser
-```
-
-### Live Updates
-
-All telemetry panels update in real-time using Server-Sent Events (SSE):
-
-- **Flight graphs**: Updated every packet
-- **Telemetry cards**: Instant updates
-- **GPS markers**: Move smoothly with new positions
-- **Battery values**: Continuous monitoring
-
 ## GPS and Mapping
 
-### Uploading Satellite Maps
+### Uploading Satellite Maps (Note: Satellite Images and Coordinates can be acquired using Google Earth Pro - Free Software)
 
 1. Navigate to **Maps** tab
 2. In the **Satellite Maps** panel, find the upload form
@@ -340,7 +316,7 @@ Navigate to **Settings** tab to configure both radio modules.
 1. Modify desired parameters
 2. Click **Save LoRa Settings (915/433 MHz)**
 3. Settings persist across restarts
-4. ESP32 applies changes on next connection
+4. ESP32 applies changes
 
 ## Log Management
 
@@ -348,7 +324,7 @@ Navigate to **Settings** tab to configure both radio modules.
 
 The **Logs** tab contains 6 independent log panels:
 
-1. **Ground Station** - GUI status, system messages
+1. **Status** - System messages
 2. **LoRa Radio** - 915 MHz and 433 MHz combined
 3. **Peripheral 1** - Reserved
 4. **Peripheral 2** - Reserved
@@ -360,30 +336,6 @@ Each panel has:
 - Auto-scroll (disables when you scroll up manually)
 - **Export** button (download to .txt file)
 
-### Understanding Log Entries
-
-**Log format:**
-```
-[Source] Message content (metadata)
-```
-
-**Examples:**
-
-```
-[LoRa915] ALT=1234.5 VEL=45.2 (RSSI:-78, SNR:8.5)
-[Radio433] v:23.4 (RSSI:-85)
-[Barometer] P=1013.25 hPa T=22.5°C ALT=150.2 m
-[Current] VBAT=12.3 V IBAT=0.45 A P=5.5 W
-[Status] state=2 uptime=3600s pkts(915/433)=1234/567 LoRa=ON 433=ON
-```
-
-### Log Persistence
-
-- Logs are stored in browser `localStorage`
-- Maximum 5000 entries per channel
-- Survives page refresh and browser restart
-- Cleared only by browser cache clearing or manual export
-
 ### Exporting Logs
 
 1. Click **Export** button on desired log panel
@@ -391,13 +343,7 @@ Each panel has:
 3. Default filename: `{panel_name}_logs.txt`
 4. Plain text format, one entry per line
 
-**Use cases:**
-- Post-flight analysis
-- Archival records
-- External data processing
-- Incident investigation
-
-### Historical Logs Tab
+### Historical Tab
 
 Browse past log files stored on the Raspberry Pi:
 
@@ -406,8 +352,4 @@ Browse past log files stored on the Raspberry Pi:
 3. Click files to view in popup modal
 4. **Parent directory** (..) to go back
 
-**Default log location:** `/home/pi/logs/` or system home directory
-
 ---
-
-**Next Steps:** See [[Developer Guide](https://claude.ai/chat/Developer-Guide)](Developer-Guide) for technical architecture and [[Further Work](https://claude.ai/chat/Further-Work)](Further-Work) for planned features.
