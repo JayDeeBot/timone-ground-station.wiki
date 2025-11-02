@@ -128,7 +128,17 @@ This script:
 **Auto-start on boot:**
 
 ```bash
-# Add in workflow
+# 1. Make sure launcher.sh is executable
+chmod 755 launcher.sh
+
+# 2. Edit the crontab daemon
+sudo crontab -e # This will open your crontab daemon at tmp/crontab.xxxxx/crontab
+
+# Add in the following line:
+@reboot sh /path/to/launcher.sh >/path/to/logs/cronlog 2>&1
+
+# 3. Reboot your machine to test
+sudo reboot
 ```
 
 ### Simulation Mode (No Hardware)
@@ -143,10 +153,10 @@ python3 ~/git/timone-ground-station/TimoneGUI/tools/simulate_embedded.py \
 
 # Terminal 2: Start web app
 python3 src/app.py
-```
 
 # Terminal 3: Start communication stack (auto-detects simulator)
 python3 tools/run_all.py
+```
 ---
 
 ## Using the Interface
