@@ -71,7 +71,3 @@
 **Blocked by:** Item #3 (peripheral data reception) must be complete first.
 
 ---
-
-## Summary
-
-All four items represent integration points with hardware that is still under development. The GUI framework is ready to receive and display this data once the ESP32 firmware and AIM Board peripherals are complete.
