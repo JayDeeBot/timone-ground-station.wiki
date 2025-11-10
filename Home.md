@@ -57,7 +57,7 @@
 - **Bootstrap Icons** - Comprehensive icon library
 
 ### Communication Architecture
-- Binary framed protocol (0x7E/0x7F delimiters)
+- Binary framed protocol (0xAA and 0x55 delimiters)
 - Wire-format structs for efficient data transmission
 - Server-Sent Events (SSE) for real-time updates
 - RESTful API endpoints for data ingestion
