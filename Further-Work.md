@@ -8,6 +8,7 @@
 - Validate that all telemetry fields populate correctly in real-time
 - Test range, signal quality, and failover between radios
 - Confirm GPS tracking accuracy and map updates
+- Complete the communication pipeline for the IBIS acceleration data
 
 ---
 
